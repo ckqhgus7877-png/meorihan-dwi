@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko" data-designer-url="https://counter-production-7ba8cf32.up.railway.app/" data-install-inquiry-url="" data-app-store-url="" data-google-play-url="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="시술 사진과 손질 안내를 카카오톡으로 보내고, 카운터 PC에서 매장 매출과 거래 내역을 확인하세요.">
+  <meta name="theme-color" content="#F5F6F4">
+  <link rel="icon" href="./brand-symbol.svg" type="image/svg+xml">
+  <title>머리한 뒤 | 미용실 손질 안내 카드</title>
+  <link rel="stylesheet" href="./landing.css?v=brand-sales-1">
+  <script src="./landing.js?v=brand-sales-1" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#main"><img class="mark" src="./brand-symbol.svg" alt="">머리한 뒤</a>
+      <nav aria-label="사이트 메뉴">
+        <a href="#service">서비스 소개</a>
+        <a href="#how">사용법</a>
+        <a href="#sales">매출관리</a>
+        <a href="#pricing">요금</a>
+      </nav>
+      <div class="header-actions">
+        <button class="text-button" type="button" data-login>로그인</button>
+        <a class="button small" href="#pricing">가입 안내</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="service" class="brand-hero" aria-labelledby="hero-title">
+      <div class="brand-intro">
+        <p class="hero-kicker">디자이너가 보내는 손질 카드</p>
+        <h1 id="hero-title">오늘의 펌,<br><em>내일의 손질까지.</em></h1>
+        <p>미용실에서 들은 손질법을 집에서도 꺼내 보세요.<br>담당 디자이너의 사진과 안내가 카톡으로 도착해요.</p>
+        <div class="hero-actions"><a class="button warm" href="#try">손질 카드 체험하기</a><a class="hero-link" href="#how">사용법 보기 <span aria-hidden="true">↓</span></a></div>
+      </div>
+      <figure class="cover-photo">
+        <img src="./salon-waves.webp" width="1000" height="1250" fetchpriority="high" alt="미용실에서 촬영한 긴 웨이브 펌의 뒷모습">
+        <figcaption><img src="./brand-symbol.svg" alt=""><span><strong>오늘의 웨이브 펌</strong><small>시술 직후 사진 · 손질 카드 예시</small></span></figcaption>
+      </figure>
+    </section>
+
+    <section id="how" class="feature-story wrap" aria-labelledby="how-title">
+      <div class="section-head"><p class="label">머리한 뒤 사용법</p><h2 id="how-title">매장에서 집까지,<br>카드 한 장으로.</h2></div>
+      <article class="feature capture">
+        <div><h3>시술이 끝난 자리에서<br>사진 한 장.</h3><p>오늘 완성한 컬을 찍고, 손님에게 알려준 손질법을 카드에 담아요.</p></div>
+        <figure class="scene-camera"><img src="./salon-waves.webp" width="1000" height="1250" loading="lazy" alt="컬의 모양을 담은 시술 사진"><figcaption>시술 직후 사진</figcaption></figure>
+      </article>
+      <article class="feature deliver">
+        <div><h3>손질법은 손님의<br>카카오톡으로.</h3><p>받는 번호를 확인해 보내면, 손님은 앱 설치 없이 알림톡에서 손질 카드를 열 수 있어요.</p></div>
+        <div class="scene-message"><small>알림톡 예시</small><strong>손질 안내가 도착했어요</strong><p>오늘 시술받으신 웨이브 펌의 손질 방법을 보내드려요.</p><a href="#try">손질 카드 열기</a></div>
+      </article>
+      <article class="feature respond">
+        <div><h3>집에서 궁금한 건<br>같은 카드에서.</h3><p>손님이 사진과 질문을 남기면 담당 디자이너가 시술 기록을 보고 답해요.</p></div>
+        <div class="scene-chat"><small>문의와 답변 예시</small><p>왼쪽 컬은 어느 쪽으로 말리나요?</p><p>얼굴 바깥쪽으로 살짝 돌려 잡고 찬바람으로 마무리해 주세요.</p></div>
+      </article>
+    </section>
+
+    <section id="try" class="wrap try-section" aria-labelledby="try-title">
+      <div class="try-copy">
+        <p class="label">카드 체험</p>
+        <h2 id="try-title">손님이 받는 카드를<br>직접 열어 보세요.</h2>
+        <p>텍스트와 사진으로 문의를 남기면 같은 카드에서 예시 답변을 볼 수 있어요. 입력한 내용은 현재 페이지에서만 표시돼요.</p>
+        <button class="text-button" type="button" id="reset-demo">체험 처음부터</button>
+      </div>
+
+      <article class="try-card" aria-label="손질 카드 체험">
+        <div class="try-card-top"><strong>머리한 뒤</strong><span>예시 카드</span></div>
+        <h3>펌 손질 안내</h3>
+        <p class="guide">뿌리를 먼저 말린 뒤, 끝부분은 컬 방향대로 가볍게 돌려 말려 주세요.</p>
+        <button type="button" class="button" id="open-question">디자이너에게 물어보기</button>
+        <form id="question-demo" hidden>
+          <label for="demo-question">어떤 부분이 어려웠나요?</label>
+          <textarea id="demo-question" name="question" rows="3" maxlength="600" required placeholder="예: 왼쪽 컬은 어느 방향으로 말리나요?"></textarea>
+          <label for="demo-photo">사진 첨부 (선택)</label>
+          <input id="demo-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif">
+          <p id="demo-error" class="error" role="alert" hidden></p>
+          <button class="button" type="submit">문의 보내기</button>
+        </form>
+        <div id="thread-demo" class="thread" hidden>
+          <h4>내 문의</h4>
+          <p id="question-text"></p>
+          <p id="photo-text" class="meta" hidden>사진 1장 첨부</p>
+          <div id="waiting" role="status">답변을 기다리고 있어요.</div>
+          <button class="button outline" type="button" id="show-answer">예시 답변 보기</button>
+          <div id="answer-demo" class="answer" hidden aria-live="polite" tabindex="-1">
+            <h4>디자이너가 답했어요</h4>
+            <p>얼굴 바깥 방향으로 컬을 돌려 잡고, 찬바람으로 마무리해 주세요.</p>
+          </div>
+        </div>
+        <figure class="visit-photo">
+          <img src="./salon-waves.webp" width="1000" height="1250" loading="lazy" alt="시술 직후 웨이브 사진 예시">
+          <figcaption class="meta">시술 직후 사진</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <section id="sales" class="sales-section" aria-labelledby="sales-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="label">매장 매출관리</p>
+          <h2 id="sales-title">시술을 마치면 기록하고,<br>마감할 때 한눈에.</h2>
+          <p>카운터 PC에서 손님을 찾아 시술과 결제수단을 기록해요. 오늘 매출부터 이번 주·이번 달 합계와 거래 내역까지 확인할 수 있어요.</p>
+        </div>
+
+        <div class="sales-preview" aria-label="카운터 PC 매출 대시보드 미리보기">
+          <div class="sales-preview-header">
+            <div class="sales-preview-title">
+              <img src="./brand-symbol.svg" width="28" height="28" alt="">
+              <h3>PC 매출 대시보드</h3>
+            </div>
+            <span>예시 데이터</span>
+          </div>
+
+          <div class="sales-preview-body">
+            <fieldset class="sales-periods" hidden>
+              <legend>매출 조회 기간</legend>
+              <label><input type="radio" name="sales-period" value="today" checked><span>오늘</span></label>
+              <label><input type="radio" name="sales-period" value="week"><span>이번 주</span></label>
+              <label><input type="radio" name="sales-period" value="month"><span>이번 달</span></label>
+            </fieldset>
+
+            <div class="sales-preview-grid" hidden>
+              <div class="sales-summary">
+                <div class="sales-total" role="status">
+                  <p id="sales-summary-label"></p>
+                  <strong id="sales-summary-amount"></strong>
+                  <span id="sales-summary-count"></span>
+                </div>
+                <dl class="sales-methods">
+                  <div><dt>카드</dt><dd data-sales-method="card"></dd></div>
+                  <div><dt>현금</dt><dd data-sales-method="cash"></dd></div>
+                  <div><dt>계좌이체</dt><dd data-sales-method="transfer"></dd></div>
+                </dl>
+              </div>
+              <div class="sales-transactions">
+                <h4>최근 거래 내역</h4>
+                <ul id="sales-preview-transactions"></ul>
+              </div>
+            </div>
+            <noscript><p>브라우저에서 자바스크립트를 켜면 기간별 예시 매출과 결제수단별 금액을 볼 수 있어요.</p></noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="workflow pricing" aria-labelledby="pricing-title">
+      <div class="wrap pricing-inner">
+        <div class="section-head">
+          <h2 id="pricing-title">가입 안내</h2>
+          <p>매장 1곳, 카드 단말기 1대 기준이에요.</p>
+        </div>
+        <div class="plan">
+          <div class="plan-price">
+            <p class="price"><span>월</span> <strong>25,900원</strong> <span>(부가세 포함)</span></p>
+            <p class="price-note">카드 단말기 1대 포함 · 최초 설치비·출장비 별도</p>
+          </div>
+          <dl class="plan-costs">
+            <div><dt>매월 내는 비용</dt><dd>머리한 뒤 이용료와 카드 단말기 1대 사용료가 포함돼요.</dd></div>
+            <div><dt>처음 한 번 내는 비용</dt><dd>최초 설치비와 출장비는 매장 부담이에요. 매장과 대리점 조건에 따른 견적을 확인한 뒤 방문 일정을 확정해요.</dd></div>
+          </dl>
+          <a class="button" href="#installation">단말기 설치 요청</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="installation" class="wrap installation" aria-labelledby="installation-title">
+      <div class="section-head">
+        <h2 id="installation-title">단말기 설치 요청</h2>
+        <p>머리한 뒤 팀이 문의를 받아 협력 VAN 대리점에 전달하고, 견적과 방문 일정을 조율해요.</p>
+      </div>
+      <div class="installation-grid">
+        <div class="installation-process">
+          <ol>
+            <li><h3>설치 조건 확인</h3><p>매장명, 설치 주소, 연락처, 기존 단말기 사용 여부를 상담에서 확인해요.</p></li>
+            <li><h3>견적 확인 후 방문 일정 조율</h3><p>최초 설치비와 출장비 견적을 원장님이 확인한 뒤 방문 일정을 확정해요. 원장님은 필요한 카드 가맹 서류와 본인인증을 준비해요.</p></li>
+            <li><h3>현장 설치와 첫 결제 확인</h3><p>대리점에 단말기 설치, 카드 가맹 설정, 머리한 뒤 결제 기능 활성화와 현장 결제·취소 테스트를 요청해요.</p></li>
+          </ol>
+          <div class="installation-check">
+            <h3>연동 준비 매장의 설치 완료 기준</h3>
+            <p>카운터 PC에서 카드 결제 요청 → 단말기에 금액 표시 → 승인 후 머리한 뒤 매출에 반영 → 취소 후 합계 수정까지 현장에서 확인해요.</p>
+          </div>
+        </div>
+        <aside class="installation-contact" aria-labelledby="installation-contact-title">
+          <h3 id="installation-contact-title">설치 문의</h3>
+          <p id="installation-contact-unavailable">온라인 접수 창구를 준비 중이에요. 머리한 뒤 팀과 이미 상담 중이라면 기존 상담 대화로 설치를 문의해 주세요.</p>
+          <div id="installation-contact-available" hidden>
+            <p>설치 문의를 남기면 팀이 매장 정보를 확인하고 견적을 안내해요. 방문 일정은 견적을 확인한 뒤 정해요.</p>
+            <a class="button" id="installation-inquiry-link">설치 문의하기</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="brand-footer">
+    <div class="wrap">
+      <div class="footer-top"><div><a class="wordmark" href="#main"><img class="mark" src="./brand-symbol.svg" alt="">머리한 뒤</a><p>디자이너의 시술 기록과 손님의 집에서의 손질을<br>카드 한 장으로 연결합니다.</p></div>
+        <div class="downloads"><h2>디자이너 앱 다운로드</h2><div class="stores">
+          <a data-store="ios" aria-disabled="true">App Store <small>출시 준비 중</small></a>
+          <a data-store="android" aria-disabled="true">Google Play <small>출시 준비 중</small></a>
+        </div></div>
+      </div>
+      <div class="footer-links"><a href="#service">서비스 소개</a><a href="#sales">매출관리</a><a href="#pricing">요금 안내</a><a href="#installation">단말기 설치 안내</a><button type="button" data-login>디자이너 로그인</button></div>
+    </div>
+  </footer>
+
+  <dialog id="login-dialog" aria-labelledby="login-title">
+    <h2 id="login-title">디자이너 로그인</h2>
+    <p>디자이너 앱에 접속 키를 입력해 로그인해 주세요.</p>
+    <a class="button" id="designer-link" hidden>디자이너 앱 열기</a>
+    <p class="meta" id="login-note">매장용 웹 로그인은 준비 중이에요.</p>
+    <a class="button outline" href="#pricing" id="login-pricing-link">가입 안내</a>
+    <form method="dialog"><button class="button outline" type="submit">닫기</button></form>
+  </dialog>
+</body>
+</html>

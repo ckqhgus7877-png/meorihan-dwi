@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>머리한 뒤 · 카드 흐름 와이어프레임</title>
+<section id="mhd-wireframe" aria-label="머리한 뒤 카드 흐름 와이어프레임">
+  <div class="wireframe-header">
+    <h1>카드 발송과 고객 열람</h1>
+    <output class="tap-count" aria-live="polite"><span>누른 횟수</span> <strong data-count>0회</strong></output>
+  </div>
+  <div class="viz-dotted-background wireframe-stage">
+    <div class="phone" aria-label="휴대폰 화면">
+      <section data-screen="home">
+        <header class="app-header">
+          <strong class="wordmark">머리한 뒤</strong>
+          <span class="quiet">디자이너</span>
+        </header>
+        <div class="page-content">
+          <div class="hero">
+            <h2>손질 안내 보내기</h2>
+            <button type="button" class="action primary" data-act="open-camera"><i data-lucide="camera" aria-hidden="true"></i> 사진 찍고 카드 보내기</button>
+          </div>
+          <section class="list-section" aria-labelledby="mhd-inbox-title">
+            <header class="section-heading">
+              <h3 id="mhd-inbox-title">답변할 문의</h3>
+              <span class="count-label">1건</span>
+            </header>
+            <button type="button" class="record" data-act="open-question">
+              <span class="initial" aria-hidden="true">김</span>
+              <span class="record-text"><strong>김지우</strong><small>“집에서 말리니 한쪽 컬이 달라요”</small></span>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+            </button>
+            <p class="quiet" data-inbox-empty>답변할 문의가 없어요.</p>
+          </section>
+          <section class="list-section" aria-labelledby="mhd-recent-title">
+            <header class="section-heading"><h3 id="mhd-recent-title">최근 카드</h3></header>
+            <button type="button" class="record" data-act="open-recent">
+              <span class="initial outline" aria-hidden="true">이</span>
+              <span class="record-text"><strong data-recent-name>이서연</strong><small>펌 · 오늘</small></span>
+              <span class="quiet recent-status" data-recent-status>발송 요청 완료</span>
+            </button>
+          </section>
+        </div>
+      </section>
+      <section data-screen="camera" hidden>
+        <header class="app-header">
+          <button type="button" class="back" data-act="back-camera"><i data-lucide="chevron-left" aria-hidden="true"></i> 뒤로</button>
+          <strong>시술 사진</strong>
+        </header>
+        <div class="page-content camera-content">
+          <div class="camera-preview" role="img" aria-label="예시 카메라 화면">
+            <div class="framing" aria-hidden="true"></div>
+            <span>카메라 미리보기</span>
+          </div>
+          <button type="button" class="action primary" data-act="shutter"><i data-lucide="camera" aria-hidden="true"></i> 사진 찍기</button>
+          <button type="button" class="action text-button" data-act="skip-photo">사진 없이 계속</button>
+        </div>
+      </section>
+      <section data-screen="compose" hidden>
+        <header class="app-header">
+          <button type="button" class="back" data-act="back-compose"><i data-lucide="chevron-left" aria-hidden="true"></i> 뒤로</button>
+          <strong>카드 보내기</strong>
+        </header>
+        <div class="page-content compose-content">
+          <div class="card-summary">
+            <div class="photo-thumb" data-photo-thumb role="img" aria-label="찍은 시술 사진 자리"><i data-lucide="image" aria-hidden="true"></i></div>
+            <div class="record-text"><strong>펌 손질 안내</strong><small data-photo-description>오늘 · 시술 사진 1장</small></div>
+            <button type="button" class="back" data-act="retake" data-retake>다시 찍기</button>
+          </div>
+          <fieldset class="recipient">
+            <legend>받는 손님</legend>
+            <button type="button" class="recent-choice" data-act="select-customer" aria-pressed="false">
+              <span class="initial outline" aria-hidden="true">이</span>
+              <span class="record-text"><strong>이서연</strong><small>최근에 보낸 손님 · 4821</small></span>
+              <span class="choice-mark" aria-hidden="true"></span>
+            </button>
+            <label class="input-label" for="mhd-wireframe-number">받는 휴대폰 번호</label>
+            <input id="mhd-wireframe-number" class="phone-input" type="tel" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="010-0000-1234" aria-describedby="mhd-wireframe-number-note">
+            <small id="mhd-wireframe-number-note" class="quiet" data-number-note>새 손님은 번호를 입력하세요.</small>
+          </fieldset>
+          <details class="guide-details">
+            <summary>손님에게 보일 안내 <span class="quiet">기본값</span></summary>
+            <label class="input-label" for="mhd-wireframe-guide">손질 안내</label>
+            <textarea id="mhd-wireframe-guide" rows="3">미용실에서 알려드린 방향으로 컬을 잡아 말려 주세요. 손질하다 어려운 부분은 카드에서 물어보세요.</textarea>
+          </details>
+          <button type="button" class="action primary" data-act="send" disabled>카드 보내기</button>
+        </div>
+      </section>
+      <section data-screen="sent" hidden>
+        <header class="app-header"><strong class="wordmark">머리한 뒤</strong><span class="quiet">디자이너</span></header>
+        <div class="page-content result-content">
+          <div class="result-symbol"><i data-lucide="check" aria-hidden="true"></i></div>
+          <h2>발송 요청 완료</h2>
+          <p data-sent-to></p>
+          <p class="quiet">발송 요청이 접수됐어요. 손님에게 도착했는지는 확인 전이에요.</p>
+          <button type="button" class="action primary" data-act="go-home">홈으로</button>
+        </div>
+      </section>
+      <section data-screen="detail" hidden>
+        <header class="app-header">
+          <button type="button" class="back" data-act="go-home"><i data-lucide="chevron-left" aria-hidden="true"></i> 홈</button>
+          <strong>시술 카드</strong>
+        </header>
+        <div class="page-content detail-content">
+          <h2 data-detail-name></h2>
+          <p class="quiet" data-detail-status></p>
+          <p data-detail-body></p>
+          <div class="thread-sample" data-reply-form hidden>
+            <div class="photo-thumb">시술 사진</div>
+            <div class="photo-thumb">문의 사진</div>
+            <form data-designer-reply>
+              <label for="mhd-wireframe-reply">손님에게 보낼 답변</label>
+              <textarea id="mhd-wireframe-reply" rows="2" maxlength="1200" required></textarea>
+              <button class="action primary" type="submit">답변 보내기</button>
+            </form>
+          </div>
+        </div>
+      </section>
+      <section data-screen="message" hidden>
+        <header class="app-header"><strong class="wordmark">카카오 알림톡</strong><span class="quiet">예시</span></header>
+        <div class="page-content">
+          <p><strong>머리한 뒤</strong></p>
+          <p data-message-body>오늘 시술받으신 헤어스타일의 손질 안내를 보내드려요.</p>
+          <button type="button" class="action primary" data-act="customer-open">손질 카드 열기</button>
+        </div>
+      </section>
+      <section data-screen="customer" hidden>
+        <header class="app-header"><strong class="wordmark">머리한 뒤</strong><span class="quiet">고객 카드</span></header>
+        <div class="page-content">
+          <h2>펌 손질 안내</h2>
+          <p class="quiet">오늘 받은 시술</p>
+          <p data-customer-guide></p>
+          <div class="camera-preview" data-customer-photo>시술 직후 사진</div>
+          <button type="button" class="action primary" data-act="customer-ask">디자이너에게 물어보기</button>
+          <form class="customer-form" data-customer-form hidden>
+            <label for="mhd-wireframe-question">어떤 부분이 어려웠나요?</label>
+            <textarea id="mhd-wireframe-question" rows="3" maxlength="600" required></textarea>
+            <label for="mhd-wireframe-photo">사진 첨부 (선택)</label>
+            <input id="mhd-wireframe-photo" type="file" accept="image/*">
+            <button type="submit" class="action primary">문의 보내기</button>
+          </form>
+          <section class="customer-thread" data-customer-thread hidden>
+            <h3>내 문의</h3>
+            <p data-question-text></p>
+            <p class="quiet" data-question-photo hidden>사진 1장 첨부</p>
+            <h3 data-answer-status></h3>
+            <p data-answer-text hidden></p>
+          </section>
+        </div>
+      </section>
+      <section data-screen="expired" hidden>
+        <header class="app-header"><strong class="wordmark">머리한 뒤</strong></header>
+        <div class="page-content">
+          <h2>안내 링크를 열 수 없어요</h2>
+          <p>링크를 보낸 미용실에 다시 요청해 주세요.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="trace" aria-labelledby="mhd-trace-title">
+      <h2 id="mhd-trace-title">누른 순서</h2>
+      <p class="quiet" data-trace-empty>카메라를 열면 횟수를 세어요.</p>
+      <ol data-trace-list></ol>
+      <p class="quiet" data-typing-count hidden></p>
+      <hr>
+      <dl class="route-totals">
+        <div><dt>기존 손님</dt><dd>4번</dd></div>
+        <div><dt>새 손님</dt><dd>4번 + 번호 입력</dd></div>
+      </dl>
+      <hr>
+      <button type="button" class="action secondary" data-act="go-home">디자이너 홈</button>
+      <button type="button" class="action secondary" data-act="card-message">첫 알림톡 보기</button>
+      <button type="button" class="action secondary" data-act="answer-message" disabled>답변 알림톡 보기</button>
+      <button type="button" class="action secondary" data-act="expired-link">만료 화면 보기</button>
+    </aside>
+  </div>
+</section>
+
+<style>
+  #mhd-wireframe {
+    color-scheme: light dark;
+    --ink: light-dark(#202623, #eaeee9);
+    --quiet: light-dark(#505c55, #a9b6ad);
+    --line: light-dark(#d7ded8, #44524a);
+    --paper: light-dark(#fdfdfb, #19251f);
+    --soft: light-dark(#edf2ed, #26362d);
+    --canvas: light-dark(#e8ede8, #223028);
+    --active: light-dark(#194533, #c9e7d5);
+    --on-active: light-dark(#fff, #132a1e);
+    --warn: light-dark(#a03932, #ffada4);
+    font-family: system-ui, "Malgun Gothic", sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    max-width: 780px; margin: 24px auto; padding-inline: 12px;
+  }
+  #mhd-wireframe *, #mhd-wireframe *::before, #mhd-wireframe *::after { box-sizing: border-box; }
+  #mhd-wireframe [hidden] { display: none !important; }
+  #mhd-wireframe :is(h1, h2, h3, p, dl, dd, fieldset) { margin: 0; }
+  #mhd-wireframe h1 { font-size: 17px; line-height: 1.35; }
+  #mhd-wireframe h2 { font-size: 19px; line-height: 1.35; }
+  #mhd-wireframe h3 { font-size: 14px; line-height: 1.35; }
+  #mhd-wireframe .wireframe-header {
+    min-height: 42px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-bottom: 8px;
+  }
+  #mhd-wireframe .tap-count { color: var(--quiet); font-variant-numeric: tabular-nums; }
+  #mhd-wireframe .tap-count strong { margin-left: 4px; color: var(--ink); font-size: 17px; }
+  #mhd-wireframe .wireframe-stage {
+    display: grid; grid-template-columns: minmax(0, 370px) minmax(0, 185px);
+    align-items: start; justify-content: center; gap: 20px; padding: 16px;
+    border-radius: 14px;
+  }
+  #mhd-wireframe .phone {
+    min-width: 0; width: 100%; background: var(--paper); border: 1px solid var(--line);
+    border-radius: 22px; overflow: hidden;
+  }
+  #mhd-wireframe .app-header {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    min-height: 56px; padding: 6px 17px; border-bottom: 1px solid var(--line);
+  }
+  #mhd-wireframe .wordmark { font-size: 18px; letter-spacing: -0.055em; }
+  #mhd-wireframe .page-content { display: grid; min-width: 0; gap: 16px; padding: 18px 17px; }
+  #mhd-wireframe .quiet, #mhd-wireframe small { color: var(--quiet); font-size: 12px; }
+  #mhd-wireframe .hero { display: grid; gap: 9px; }
+  #mhd-wireframe .list-section { display: grid; gap: 6px; }
+  #mhd-wireframe .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  #mhd-wireframe .count-label { color: var(--active); font-size: 12px; font-weight: 650; }
+  #mhd-wireframe button, #mhd-wireframe input, #mhd-wireframe textarea { font: inherit; color: inherit; }
+  #mhd-wireframe button { text-align: start; }
+  #mhd-wireframe .action, #mhd-wireframe .back {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 44px; padding: 8px 12px; border-radius: 9px;
+  }
+  #mhd-wireframe .primary {
+    background: var(--active); color: var(--on-active); border: 1px solid transparent;
+    font-weight: 650; width: 100%; text-align: center;
+  }
+  #mhd-wireframe .primary:disabled { background: var(--soft); color: var(--quiet); }
+  #mhd-wireframe .secondary { background: var(--soft); color: var(--ink); border: 1px solid var(--line); }
+  #mhd-wireframe .secondary:disabled { opacity: .5; }
+  #mhd-wireframe .back, #mhd-wireframe .text-button {
+    border: 0; background: transparent; color: var(--quiet); padding-inline: 2px;
+  }
+  #mhd-wireframe .record, #mhd-wireframe .recent-choice {
+    display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; min-height: 55px;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 7px;
+  }
+  #mhd-wireframe .record-text { display: grid; gap: 2px; min-width: 0; flex: 1; overflow-wrap: anywhere; }
+  #mhd-wireframe .initial {
+    flex: 0 0 30px; height: 30px; display: grid; place-items: center; border-radius: 8px;
+    background: var(--soft); font-size: 12px;
+  }
+  #mhd-wireframe .outline { background: var(--paper); border: 1px solid var(--line); }
+  #mhd-wireframe .recent-status { text-align: end; }
+  #mhd-wireframe .camera-content { gap: 8px; }
+  #mhd-wireframe .camera-preview {
+    position: relative; min-height: 190px; display: grid; place-items: end center; padding: 12px;
+    background: var(--canvas); color: var(--quiet); border-radius: 12px;
+  }
+  #mhd-wireframe .framing {
+    position: absolute; inset: 18px max(19%, 22px) 36px; border: 1px dashed var(--quiet); border-radius: 9px;
+  }
+  #mhd-wireframe .compose-content { gap: 11px; }
+  #mhd-wireframe .card-summary { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  #mhd-wireframe .photo-thumb {
+    flex: 0 0 42px; height: 42px; border-radius: 8px;
+    background: var(--canvas); color: var(--quiet); display: grid; place-items: center;
+  }
+  #mhd-wireframe .recipient { display: grid; gap: 5px; min-width: 0; padding: 0; border: 0; }
+  #mhd-wireframe .recipient legend { padding: 0 0 6px; font-weight: 650; }
+  #mhd-wireframe .recent-choice[aria-pressed="true"] { border-color: var(--active); background: var(--soft); }
+  #mhd-wireframe .choice-mark { width: 12px; height: 12px; border: 1px solid var(--quiet); border-radius: 50%; }
+  #mhd-wireframe .recent-choice[aria-pressed="true"] .choice-mark { border: 3px solid var(--active); background: var(--paper); }
+  #mhd-wireframe .input-label { padding-top: 3px; color: var(--quiet); font-size: 12px; }
+  #mhd-wireframe .phone-input, #mhd-wireframe textarea {
+    width: 100%; min-height: 44px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); font-size: 16px;
+  }
+  #mhd-wireframe .phone-input { font-variant-numeric: tabular-nums; }
+  #mhd-wireframe [aria-invalid="true"] { border-color: var(--warn); }
+  #mhd-wireframe [data-number-note].invalid { color: var(--warn); }
+  #mhd-wireframe .guide-details { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  #mhd-wireframe .guide-details summary { padding-block: 12px; min-height: 44px; }
+  #mhd-wireframe .guide-details summary .quiet { float: right; }
+  #mhd-wireframe .guide-details textarea { display: block; margin: 4px 0 8px; resize: vertical; }
+  #mhd-wireframe .result-content, #mhd-wireframe .detail-content { gap: 12px; }
+  #mhd-wireframe :is(.customer-form, .customer-thread, [data-designer-reply]) { display: grid; gap: 8px; }
+  #mhd-wireframe .customer-thread { border: 1px solid var(--line); padding: 12px; border-radius: 9px; }
+  #mhd-wireframe .thread-sample { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  #mhd-wireframe [data-designer-reply] { grid-column: 1 / -1; }
+  #mhd-wireframe .result-symbol {
+    width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%;
+    background: var(--soft); color: var(--active);
+  }
+  #mhd-wireframe .trace {
+    min-width: 0; display: grid; gap: 8px; padding: 13px;
+    border: 1px solid var(--line); border-radius: 11px; background: var(--paper);
+  }
+  #mhd-wireframe .trace h2 { font-size: 14px; }
+  #mhd-wireframe .trace ol { display: grid; gap: 4px; margin: 0; padding-left: 18px; font-size: 12px; }
+  #mhd-wireframe .trace ol:empty { display: none; }
+  #mhd-wireframe .trace hr { width: 100%; border: 0; border-top: 1px solid var(--line); margin: 1px 0; }
+  #mhd-wireframe .route-totals { display: grid; gap: 4px; font-size: 12px; }
+  #mhd-wireframe .route-totals div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 6px; }
+  #mhd-wireframe .route-totals dd { color: var(--active); font-weight: 650; }
+  #mhd-wireframe [data-lucide], #mhd-wireframe svg.lucide { width: 16px; height: 16px; flex-shrink: 0; }
+  @media (max-width: 570px) {
+    #mhd-wireframe .wireframe-stage { grid-template-columns: minmax(0, 370px); gap: 9px; padding: 9px; }
+    #mhd-wireframe .trace { padding: 9px; }
+  }
+</style>
+
+<script>
+(() => {
+  const root = document.getElementById("mhd-wireframe");
+  const find = (selector) => root.querySelector(selector);
+  const screens = Array.from(root.querySelectorAll("[data-screen]"));
+  const numberInput = find("#mhd-wireframe-number");
+  const phoneNote = find("[data-number-note]");
+  const guide = find("#mhd-wireframe-guide");
+  const send = find('[data-act="send"]');
+  const recentChoice = find('[data-act="select-customer"]');
+  const photoThumb = find("[data-photo-thumb]");
+  const guideDetails = find(".guide-details");
+  const traceList = find("[data-trace-list]");
+  const initialGuide = guide.value;
+  const existingNumber = "01000004821";
+  const fullPhone = /^010\d{8}$/;
+  let screen = "home";
+  let actions = [];
+  let selectedCustomer = false;
+  let photoTaken = false;
+  let manuallyEntering = false;
+  let recordedGuide = false;
+  let lastSent = null;
+  let question = '';
+  let hasInquiryPhoto = false;
+  let answer = '';
+
+  function digits(value) {
+    return value.replace(/\D/g, "").slice(0, 11);
+  }
+
+  function formattedPhone(value) {
+    return [value.slice(0, 3), value.slice(3, 7), value.slice(7)].filter(Boolean).join("-");
+  }
+
+  function show(page, focusTarget) {
+    screen = page;
+    for (const section of screens) section.hidden = section.dataset.screen !== page;
+    if (focusTarget) find(focusTarget).focus({ preventScroll: true });
+  }
+
+  function renderTrace() {
+    find("[data-count]").textContent = actions.length + "회";
+    find("[data-trace-empty]").hidden = actions.length > 0;
+    traceList.replaceChildren(...actions.map((label) => {
+      const item = document.createElement("li");
+      item.textContent = label;
+      return item;
+    }));
+    const digitCount = digits(numberInput.value).length;
+    const typing = find("[data-typing-count]");
+    typing.hidden = !manuallyEntering || digitCount === 0;
+    typing.textContent = "번호 입력 " + digitCount + "자리 · 횟수 별도";
+  }
+
+  function log(label) {
+    actions.push(label);
+    renderTrace();
+  }
+
+  function updateForm(validate = false) {
+    const value = digits(numberInput.value);
+    const ready = fullPhone.test(value);
+    const invalid = validate && value.length > 0 && !ready;
+    recentChoice.setAttribute("aria-pressed", String(selectedCustomer));
+    numberInput.setAttribute("aria-invalid", String(invalid));
+    phoneNote.classList.toggle("invalid", invalid);
+    phoneNote.setAttribute("role", invalid ? "alert" : "note");
+    phoneNote.textContent = invalid
+      ? "010으로 시작하는 번호 11자리를 확인하세요."
+      : ready ? "위 번호로 안내 카드 링크를 보내요." : "새 손님은 번호를 입력하세요.";
+    send.disabled = !ready || guide.value.trim().length === 0;
+    send.textContent = ready ? formattedPhone(value) + "로 보내기" : "카드 보내기";
+    renderTrace();
+  }
+
+  function start() {
+    actions = [];
+    selectedCustomer = false;
+    photoTaken = false;
+    manuallyEntering = false;
+    recordedGuide = false;
+    numberInput.value = "";
+    guide.value = initialGuide;
+    guideDetails.open = false;
+    updateForm();
+    log("카메라 열기");
+    show("camera", '[data-act="shutter"]');
+  }
+
+  function compose() {
+    photoThumb.hidden = !photoTaken;
+    find("[data-photo-description]").textContent = photoTaken ? "오늘 · 시술 사진 1장" : "오늘 · 사진 없이";
+    find("[data-retake]").textContent = photoTaken ? "다시 찍기" : "사진 찍기";
+    updateForm();
+    show("compose", '[data-act="select-customer"]');
+  }
+
+  function showDetail(name, status, body) {
+    find("[data-detail-name]").textContent = name;
+    find("[data-detail-status]").textContent = status;
+    find("[data-detail-body]").textContent = body;
+    show("detail", '[data-screen="detail"] [data-act="go-home"]');
+  }
+
+  function openMessage(isReply) {
+    find('[data-message-body]').textContent = isReply
+      ? '손질 카드에 남겨주신 문의에 디자이너가 답변했어요.'
+      : '오늘 시술받으신 헤어스타일의 손질 안내를 보내드려요.';
+    find('[data-act="customer-open"]').textContent = isReply ? '답변 보기' : '손질 카드 열기';
+    show('message', '[data-act="customer-open"]');
+  }
+
+  function renderCustomer() {
+    find('[data-customer-guide]').textContent = lastSent?.guide ?? initialGuide;
+    find('[data-customer-photo]').hidden = lastSent?.photo === false;
+    find('[data-act="customer-ask"]').hidden = Boolean(question);
+    find('[data-customer-form]').hidden = true;
+    find('[data-customer-thread]').hidden = !question;
+    find('[data-question-text]').textContent = question;
+    find('[data-question-photo]').hidden = !hasInquiryPhoto;
+    find('[data-answer-status]').textContent = answer ? '디자이너가 답했어요' : '답변을 기다리고 있어요.';
+    find('[data-answer-text]').hidden = !answer;
+    find('[data-answer-text]').textContent = answer;
+    show('customer');
+  }
+
+  root.addEventListener("click", (event) => {
+    if (event.target === numberInput && !manuallyEntering && !selectedCustomer) {
+      manuallyEntering = true;
+      log("받는 번호 입력칸 선택");
+    }
+    if (event.target.closest(".guide-details summary") && !recordedGuide) {
+      recordedGuide = true;
+      log("손질 안내 열기");
+    }
+    const button = event.target.closest("button[data-act]");
+    if (!button || button.disabled) return;
+    switch (button.dataset.act) {
+      case "open-camera":
+        start();
+        break;
+      case "shutter":
+      case "skip-photo":
+        photoTaken = button.dataset.act === "shutter";
+        log(photoTaken ? "사진 찍기" : "사진 없이 계속");
+        compose();
+        break;
+      case "select-customer":
+        selectedCustomer = true;
+        manuallyEntering = false;
+        numberInput.value = formattedPhone(existingNumber);
+        log("기존 손님 선택");
+        updateForm();
+        break;
+      case "retake":
+        log(photoTaken ? "다시 찍기 열기" : "촬영 열기");
+        show("camera", '[data-act="shutter"]');
+        break;
+      case "back-camera":
+        log("카메라에서 뒤로");
+        if (photoTaken || numberInput.value || actions.length > 2) compose();
+        else show("home", '[data-act="open-camera"]');
+        break;
+      case "back-compose":
+        log("카드에서 뒤로");
+        show("camera", '[data-act="shutter"]');
+        break;
+      case "send": {
+        const value = digits(numberInput.value);
+        if (screen !== "compose" || !fullPhone.test(value) || !guide.value.trim()) return;
+        log("확인한 번호로 보내기");
+        lastSent = {
+          name: selectedCustomer ? "이서연" : value.slice(-4) + " 손님",
+          number: formattedPhone(value), guide: guide.value.trim(), photo: photoTaken
+        };
+        question = '';
+        hasInquiryPhoto = false;
+        answer = '';
+        find('[data-act="answer-message"]').disabled = true;
+        updateInbox();
+        find("[data-sent-to]").textContent = lastSent.name + " · " + lastSent.number;
+        find("[data-recent-name]").textContent = lastSent.name;
+        find("[data-recent-status]").textContent = "발송 요청 완료";
+        show("sent", '[data-screen="sent"] [data-act="go-home"]');
+        break;
+      }
+      case "go-home":
+        show("home", '[data-act="open-camera"]');
+        break;
+      case "open-question":
+        if (!question) return;
+        showDetail((lastSent?.name ?? '손님') + ' · 펌', answer ? '답변 완료' : '답변 대기 · 오늘', question);
+        find('[data-reply-form]').hidden = Boolean(answer);
+        find('[data-reply-form] .photo-thumb:last-of-type').hidden = !hasInquiryPhoto;
+        find('#mhd-wireframe-reply').value = '';
+        break;
+      case "open-recent":
+        showDetail((lastSent?.name ?? "이서연") + " · 펌", "발송 요청 완료 · 오늘", "펌 손질 안내 카드");
+        find('[data-reply-form]').hidden = true;
+        break;
+      case 'card-message': openMessage(false); break;
+      case 'answer-message': openMessage(true); break;
+      case 'customer-open': renderCustomer(); break;
+      case 'customer-ask':
+        button.hidden = true;
+        find('[data-customer-form]').hidden = false;
+        find('#mhd-wireframe-question').focus();
+        break;
+      case 'expired-link': show('expired'); break;
+    }
+  });
+
+  function updateInbox() {
+    const pending = question && !answer;
+    const row = find('[data-act="open-question"]');
+    row.hidden = !pending;
+    find('[data-inbox-empty]').hidden = Boolean(pending);
+    find('.count-label').textContent = pending ? '1건' : '';
+    row.querySelector('.record-text strong').textContent = lastSent?.name ?? '손님';
+    row.querySelector('.record-text small').textContent = question;
+  }
+
+  find('[data-customer-form]').addEventListener('submit', event => {
+    event.preventDefault();
+    const value = find('#mhd-wireframe-question').value.trim();
+    if (!value) return;
+    question = value;
+    hasInquiryPhoto = find('#mhd-wireframe-photo').files.length > 0;
+    event.currentTarget.reset();
+    updateInbox();
+    renderCustomer();
+  });
+
+  find('[data-designer-reply]').addEventListener('submit', event => {
+    event.preventDefault();
+    const value = find('#mhd-wireframe-reply').value.trim();
+    if (!value) return;
+    answer = value;
+    find('[data-act="answer-message"]').disabled = false;
+    find('[data-reply-form]').hidden = true;
+    find('[data-detail-status]').textContent = '답변 완료';
+    updateInbox();
+  });
+
+  numberInput.addEventListener("input", () => {
+    const rawCaret = numberInput.selectionStart ?? numberInput.value.length;
+    const digitsBeforeCaret = numberInput.value.slice(0, rawCaret).replace(/\D/g, "").length;
+    if (!manuallyEntering) {
+      manuallyEntering = true;
+      log("받는 번호 입력칸 선택");
+    }
+    selectedCustomer = false;
+    const nextValue = formattedPhone(digits(numberInput.value));
+    if (nextValue !== numberInput.value) {
+      numberInput.value = nextValue;
+      let caret = 0;
+      let count = 0;
+      while (caret < nextValue.length && count < digitsBeforeCaret) {
+        if (/\d/.test(nextValue[caret])) count += 1;
+        caret += 1;
+      }
+      numberInput.setSelectionRange(caret, caret);
+    }
+    updateForm();
+  });
+  numberInput.addEventListener("blur", () => updateForm(true));
+  guide.addEventListener("input", () => updateForm());
+  updateForm();
+  updateInbox();
+})();
+</script>

@@ -1,0 +1,16 @@
+*
+!Dockerfile
+!package.json
+!package-lock.json
+!app.json
+!App.js
+!AllCards.js
+!CustomerCalendar.js
+!SalesScreen.js
+!theme.js
+!server.mjs
+!sales.mjs
+!assets/
+assets/*
+!assets/brand-symbol.png
+!assets/brand-symbol.svg

@@ -1,0 +1,10 @@
+node_modules/
+.expo/
+/dist/
+/work/landing/.openai/
+.env
+.env.*
+!.env.example
+.mhd-data/
+android/
+ios/

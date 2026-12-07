@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "머리한 뒤",
+    "slug": "meorihan-dwi",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": { "bundleIdentifier": "com.meorihandwi.designer" },
+    "android": { "package": "com.meorihandwi.designer" },
+    "plugins": [
+      ["expo-camera", { "cameraPermission": "손님에게 보낼 시술 사진을 찍기 위해 카메라를 사용합니다.", "recordAudioAndroid": false }],
+      "expo-secure-store"
+    ]
+  }
+}
